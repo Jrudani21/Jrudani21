@@ -2,8 +2,8 @@
 
 Three plates, all generated from this file so the repo stays reproducible:
 
-  hero.svg   the one-line pitch and a 7x24 grid of when the fleet actually ran
-  fleet.svg  the request path through the shared client, with a readout row
+  hero.svg   the one-line pitch and a 7x24 grid of model-usage records
+  fleet.svg  one chat() call traced through the shared client, with a readout row
   work.svg   four projects as an asymmetric mosaic, not four equal cards
 
 Text is converted to path outlines with fontTools, because GitHub strips
@@ -43,13 +43,15 @@ GHOST = "#B9B7AF"
 # installed. VERIFY: grep -c font-family assets/*.svg -> 0
 FACES = {
     "headline": "https://fonts.gstatic.com/s/stacksansheadline/v1/1PtFg9jZXvmMnkLnuURbaukKZJTyrDV326uH6mSinjBIwc4zIgFH.ttf",
-    "text": "https://fonts.gstatic.com/stacksanstext/v1/kJEkBuAJ-Q0hiGPmzHEu345X1JJNBpRJ3RPan47MNg-KJO0.ttf",
+    "text": "https://fonts.gstatic.com/s/stacksanstext/v1/kJEkBuAJ-Q0hiGPmzHEu345X1JJNBpRJ3RPan47MNg-KJO0.ttf",
 }
 
-# Provenance: data/cost_ledger.jsonl in Jurandani/jurassic-park, 5,790 calls
-# from 2026-08-13 to 2026-11-29, bucketed by weekday (Mon first) and local hour
-# (UTC-6). Regenerate the counts with scripts/cost_report.py before re-running
-# if the ledger has moved on, then update the caption numbers to match.
+# Provenance: data/cost_ledger.jsonl in Jrudani21/jurassic-park, 5,790 usage
+# records from 2026-08-13 to 2026-11-29, bucketed by weekday (Mon first) and hour
+# at a fixed UTC-6. A record is not one API call: 65 rows come from the shared
+# client, the rest are per-session rows merged from Ken's session_model_usage
+# (ken-desktop/scripts/rebuild-cost-ledger.py). Recount from the ledger before
+# re-running if it has moved on, then update the caption numbers to match.
 MATRIX = [
     [6, 40, 0, 0, 0, 0, 1, 0, 0, 19, 157, 46, 38, 46, 34, 14, 30, 20, 4, 18, 6, 7, 22, 2],
     [12, 31, 0, 0, 0, 0, 1, 3, 18, 22, 13, 23, 40, 19, 14, 9, 14, 22, 28, 10, 14, 11, 2, 1],
@@ -59,8 +61,6 @@ MATRIX = [
     [21, 40, 0, 0, 0, 0, 4, 0, 10, 6, 24, 19, 44, 16, 25, 90, 49, 66, 23, 17, 63, 27, 30, 105],
     [13, 43, 1, 3, 5, 1, 2, 1, 0, 15, 33, 291, 91, 19, 30, 65, 23, 27, 28, 20, 140, 69, 12, 14],
 ]
-
-TIERS = ["local", "colibri", "free", "openrouter", "groq", "nvidia", "deepseek flash", "deepseek pro", "claude"]
 
 
 def fetch(name, url):
@@ -163,13 +163,15 @@ def tone(value):
 
 
 def hero(head, body):
-    w, h = 1600, 560
+    w, h = 1600, 600
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="Data analyst in Winnipeg. I build AI agents that run unattended, then keep the books on them. '
-        f'A grid of 5,790 logged fleet calls, by weekday and hour.">',
+        f'aria-label="Data analyst in Winnipeg. I answer practical questions with statistics and build AI tools '
+        f'whose behaviour can be inspected. Open to data analyst and AI-tooling roles. A grid counts 5,790 '
+        f'model-usage records from 13 August to 29 November 2026 by weekday and hour, UTC-6; brass cells hold '
+        f'300 or more.">',
         rect(0, 0, w, h, PAPER),
-        rect(0, 0, w, 5, BRASS),
+        rect(0, 0, w, 5, INK),
     ]
 
     big = Face(head, 64)
@@ -178,13 +180,17 @@ def hero(head, body):
         parts.append(p)
 
     lead = Face(body, 27)
-    for line, y in (("I build AI agents that run", 336), ("unattended, then keep the", 370), ("books on them.", 404)):
+    for line, y in (
+        ("I answer practical questions with", 336),
+        ("statistics and build AI tools whose", 370),
+        ("behaviour can be inspected.", 404),
+    ):
+        check(lead, line, 560, "hero lead")
         p, _ = text_path(lead, line, 96, y, MUTED)
         parts.append(p)
 
-    small = Face(body, 19)
-    parts.append(rect(96, 450, 12, 12, BRASS))
-    p, _ = text_path(small, "Available for data work", 122, 463, MUTED)
+    small = Face(body, 22)
+    p, _ = text_path(small, "Open to data analyst and AI-tooling roles.", 96, 466, INK)
     parts.append(p)
 
     # The grid: 7 weekdays by 24 hours, each cell one real call count.
@@ -207,25 +213,43 @@ def hero(head, body):
         p, _ = text_path(tiny, f"{col:02d}", gx + col * pitch, gy + 7 * pitch + 22, MUTED)
         parts.append(p)
 
+    # Caption says what a cell is and what brass means: tone() >= 300.
     caption = Face(body, 26)
-    check(caption, "Every call the fleet logged: 5,790 in 109 days,", 24 * pitch - gap, "hero caption")
-    p, _ = text_path(caption, "Every call the fleet logged: 5,790 in 109 days,", gx, gy + 7 * pitch + 62, INK)
-    parts.append(p)
-    check(caption, "counted by weekday and hour. Brass is the busiest hour.", 24 * pitch - gap, "hero caption 2")
-    p, _ = text_path(caption, "counted by weekday and hour. Brass is the busiest hour.", gx, gy + 7 * pitch + 96, MUTED)
-    parts.append(p)
+    for line, dy, fill in (
+        ("Model-usage records by weekday and hour.", 62, INK),
+        ("5,790 records, 13 Aug to 29 Nov 2026, UTC-6.", 96, MUTED),
+        ("Darker cells hold more; brass cells hold 300+.", 130, MUTED),
+    ):
+        check(caption, line, 24 * pitch - gap, "hero caption")
+        p, _ = text_path(caption, line, gx, gy + 7 * pitch + dy, fill)
+        parts.append(p)
 
     parts.append("</svg>")
     return "\n".join(parts)
 
 
 def fleet(head, body):
-    w, h = 1600, 900
+    """One chat() call as a trace: the request path on top, the record it leaves below.
+
+    Traced to jurassic-park/agents/_shared: llm.py chat() 294-385, cache.py,
+    breaker.py, supervisor.py, cost.py record_usage(). Brass marks the request
+    path only; the ledger and dashboard are drawn in outline because they
+    record the call and never change the reply.
+    """
+    w, h = 1600, 1010
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="The request path: agents call the shared client, which checks the cache, walks a fallback '
-        f'chain of nine model tiers behind circuit breakers, runs a supervisor, and appends every call to a '
-        f'ledger the dashboard rebuilds nightly. Readout: 34 bots, 8 model tiers, 5,790 logged calls, 109 days.">',
+        f'aria-label="One request, end to end. An agent calls chat() on the shared client and names a tier, or a '
+        f'task kind picks one. The client looks in the cache: an exact match first, then a semantic match for '
+        f'short prompts; a hit returns the reply with no model call. On a miss it tries the requested tier, then '
+        f'cheaper tiers, with local last. A tier is skipped while its circuit breaker is open, and the paid '
+        f'DeepSeek tiers are skipped after one dollar of spend that day; an error or empty reply moves on to the '
+        f'next tier; if every tier fails, the call raises an error. Free-tier replies go through rule checks, '
+        f'and a failed check is logged. Off the request path, each model reply from a non-Claude tier appends a '
+        f'usage record with tier, model, tokens and estimated cost; only the day\'s total spend feeds back, as '
+        f'the one-dollar skip. Cache hits, failures and Claude calls leave no record. The dashboard is rebuilt '
+        f'from those records every night at 05:00. Readout: 22 agents in the '
+        f'repo, 34 bots of which 13 run on a timer, 8 model tiers in the fallback chains.">',
         rect(0, 0, w, h, INK),
     ]
 
@@ -233,19 +257,21 @@ def fleet(head, body):
     p, _ = text_path(title, "One request, end to end", 96, 116, PAPER, tracking=-1.1)
     parts.append(p)
     sub = Face(body, 25)
-    p, _ = text_path(sub, "What happens when one of the agents calls the shared client.", 96, 162, GHOST)
+    p, _ = text_path(sub, "What the shared client does when one of the agents calls chat().", 96, 162, GHOST)
     parts.append(p)
 
     stages = [
-        ("Agents", ["22 in the repo, all", "behind one client."]),
-        ("Cache and tier", ["Task kind picks a tier.", "L1 exact, then L2", "semantic."]),
-        ("Fallback", ["Walk the chain. An", "open breaker is", "skipped, not retried."]),
-        ("Supervisor", ["Rules read the weak", "output. Escalate only", "when asked."]),
+        ("chat()", ["An agent names a", "tier, or a task kind", "picks one."], []),
+        ("Cache", ["Exact match first,", "then semantic, for", "short prompts."],
+         ["Hit: the reply comes", "back. No model call."]),
+        ("Tier loop", ["Requested tier, then", "cheaper ones. Local", "is the last resort."],
+         ["Skip: breaker open,", "or paid tier over", "$1 today. Error or", "empty: next tier.", "All fail: an error."]),
+        ("Supervisor", ["Rule checks on", "free-tier replies.", "A failure is logged."], []),
     ]
-    x0, y0, bw, bh, gap = 96, 226, 320, 206, 43
+    x0, y0, bw, bh, gap = 96, 226, 310, 206, 56
     label = Face(head, 34)
     note = Face(body, 25)
-    for index, (name_text, lines) in enumerate(stages):
+    for index, (name_text, lines, branch) in enumerate(stages):
         x = x0 + index * (bw + gap)
         parts.append(rect(x, y0, bw, bh, BLOCK))
         p, _ = text_path(label, name_text, x + 28, y0 + 62, PAPER, tracking=-0.5)
@@ -257,44 +283,65 @@ def fleet(head, body):
             parts.append(p)
             y += 32
         if index < len(stages) - 1:
-            parts.append(chevron(x + bw + 7, y0 + bh / 2 - 22, 29, 44, BRASS))
+            parts.append(chevron(x + bw + (gap - 29) / 2, y0 + bh / 2 - 22, 29, 44, BRASS))
+        # Branches hang under their stage on a rule, so they read as exits, not stages.
+        if branch:
+            by = y0 + bh + 22
+            parts.append(rect(x, by, 3, len(branch) * 32 + 4, GHOST))
+            for i, line in enumerate(branch):
+                check(note, line, bw - 58, f"fleet branch {name_text}")  # clears the dashed tee
+                p, _ = text_path(note, line, x + 22, by + 26 + i * 32, GHOST)
+                parts.append(p)
 
-    chain = Face(body, 25)
-    chain_text = "The chain, in order: " + ", ".join(TIERS) + "."
-    check(chain, chain_text, 1408, "tier chain")
-    p, _ = text_path(chain, chain_text, 96, 500, GHOST)
+    # Off the request path: outlined, not filled, and joined by a dashed tee.
+    oy, oh = 640, 214
+    col3 = x0 + 2 * (bw + gap)
+    col4 = x0 + 3 * (bw + gap)
+    p, _ = text_path(label, "Off the request path", 96, oy + 56, PAPER, tracking=-0.5)
     parts.append(p)
-
-    by = 552
-    parts.append(rect(96, by, 600, 154, BLOCK))
-    p, _ = text_path(label, "Ledger", 124, by + 60, PAPER, tracking=-0.5)
-    parts.append(p)
-    for line, y in (("Model, tokens, latency, verdict.", by + 106), ("One line per call, appended.", by + 136)):
-        check(note, line, 544, "ledger block")
-        p, _ = text_path(note, line, 124, y, GHOST)
+    # cost.over_ceiling() sums today's ledger spend, so the ledger feeds the $1 skip.
+    for i, line in enumerate((
+        "The ledger records each reply. Only",
+        "its daily spend feeds back: it sets",
+        "the $1 skip. Cache hits, failures",
+        "and Claude calls leave no record.",
+    )):
+        check(note, line, col3 - gap - 96, "fleet off-path note")
+        p, _ = text_path(note, line, 96, oy + 100 + i * 32, GHOST)
         parts.append(p)
 
-    parts.append(chevron(708, by + 55, 36, 44, BRASS))
-
-    parts.append(rect(766, by, 738, 154, BLOCK))
-    p, _ = text_path(label, "Dashboard", 794, by + 60, PAPER, tracking=-0.5)
-    parts.append(p)
-    for line, y in (("Rebuilt nightly from the usage table, so", by + 106), ("the numbers can be audited, not admired.", by + 136)):
-        check(note, line, 682, "dashboard block")
-        p, _ = text_path(note, line, 794, y, GHOST)
+    tee_x = col3 + bw - 24
+    parts.append(
+        f'<path d="M{tee_x:.1f} {y0 + bh:.1f} V{oy:.1f}" stroke="{GHOST}" stroke-width="2" '
+        f'stroke-dasharray="8 8" fill="none"/>'
+    )
+    for bx, name_text, lines in (
+        (col3, "Usage ledger", ["One record per", "model reply: tier,", "model, tokens, cost."]),
+        (col4, "Dashboard", ["Rebuilt from the", "ledger every night", "at 05:00. Lists the", "latest 500 records."]),
+    ):
+        parts.append(
+            f'<rect x="{bx + 1:.1f}" y="{oy + 1:.1f}" width="{bw - 2:.1f}" height="{oh - 2:.1f}" '
+            f'fill="none" stroke="{GHOST}" stroke-width="2"/>'
+        )
+        p, _ = text_path(label, name_text, bx + 28, oy + 56, PAPER, tracking=-0.5)
         parts.append(p)
+        for i, line in enumerate(lines):
+            check(note, line, bw - 56, f"fleet box {name_text}")
+            p, _ = text_path(note, line, bx + 28, oy + 100 + i * 32, GHOST)
+            parts.append(p)
+    parts.append(chevron(col3 + bw + (gap - 29) / 2, oy + oh / 2 - 22, 29, 44, GHOST))
 
-    # The readout: four figures, all traceable.
-    figures = [("34", "bots on a schedule"), ("8", "model tiers"), ("5,790", "logged calls"), ("109", "days of ledger")]
-    fx = 96
+    # The readout: each figure says what it counts.
+    figures = [("22", "agents in the repo"), ("34", "bots, 13 on a timer"), ("8", "model tiers in the chains")]
     big = Face(head, 62)
     cap = Face(body, 22)
-    for value, name_text in figures:
-        p, _ = text_path(big, value, fx, 810, PAPER, tracking=-1.3)
+    for index, (value, name_text) in enumerate(figures):
+        fx = x0 + index * (bw + gap)
+        p, _ = text_path(big, value, fx, 932, PAPER, tracking=-1.3)
         parts.append(p)
-        p, _ = text_path(cap, name_text, fx, 848, GHOST)
+        check(cap, name_text, bw, "fleet readout")
+        p, _ = text_path(cap, name_text, fx, 970, GHOST)
         parts.append(p)
-        fx += 372
 
     parts.append("</svg>")
     return "\n".join(parts)
@@ -305,9 +352,11 @@ def work(head, body):
     w, h = 1600, 740
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="Selected work: Sure? explains a risky command before you approve it. escalation-bench asks '
-        f'when a free model needs a critic. nl-playwright-gen turns a plain-English requirement into a real test. '
-        f'delivery-gate checks a delivery against the order that was paid for.">',
+        f'aria-label="Selected work. Sure?: explains a risky Claude Code command in plain language before you '
+        f'approve it; Python, MIT licence. escalation-bench: tests when a free model should ask a critic for help, '
+        f'five tasks scored against hidden tests; Python. nl-playwright-gen: writes and runs a Playwright test '
+        f'from a plain-English requirement and rejects a repair that weakens the assertion; TypeScript. '
+        f'delivery-gate: checks a data delivery against the order that was paid for; Python.">',
         rect(0, 0, w, h, PAPER),
     ]
 
@@ -322,14 +371,14 @@ def work(head, body):
     p, _ = text_path(heavy, "Sure?", 136, 210, PAPER, tracking=-1.3)
     parts.append(p)
     for line, y in (
-        ("Explains a risky command in plain", 276),
-        ("language before you approve it.", 312),
-        ("Safety cards for Claude Code.", 348),
+        ("Explains a risky Claude Code command", 276),
+        ("in plain language before you", 312),
+        ("approve it.", 348),
     ):
         check(body26, line, 680, "work: Sure?")
         p, _ = text_path(body26, line, 136, y, "#D9D7CF")
         parts.append(p)
-    p, _ = text_path(tagface, "MIT licence", 136, 442, BRASS)
+    p, _ = text_path(tagface, "Python · MIT licence", 136, 442, GHOST)
     parts.append(p)
 
     # Two stacked, smaller, on a tone step rather than a border.
@@ -337,7 +386,7 @@ def work(head, body):
     check(head36, "escalation-bench", 480, "work: escalation heading")
     p, _ = text_path(head36, "escalation-bench", 920, 158, INK, tracking=-0.6)
     parts.append(p)
-    for line, y in (("When a free model needs a critic.", 200), ("Five tasks, hidden-test scoring.", 232)):
+    for line, y in (("Tests when a free model should ask", 200), ("a critic. Five tasks, hidden tests.", 232)):
         check(body24, line, 552, "work: escalation note")
         p, _ = text_path(body24, line, 920, y, MUTED)
         parts.append(p)
@@ -349,7 +398,7 @@ def work(head, body):
     check(head36, "nl-playwright-gen", 480, "work: playwright heading")
     p, _ = text_path(head36, "nl-playwright-gen", 920, 376, INK, tracking=-0.6)
     parts.append(p)
-    for line, y in (("A plain-English requirement becomes", 418), ("a real test. No fake passes.", 450)):
+    for line, y in (("Writes and runs a Playwright test from", 418), ("plain English; rejects weakened repairs.", 450)):
         check(body24, line, 552, "work: playwright note")
         p, _ = text_path(body24, line, 920, y, MUTED)
         parts.append(p)
@@ -361,15 +410,12 @@ def work(head, body):
     parts.append(rect(96, 518, 1408, 182, STEP))
     p, _ = text_path(head36, "delivery-gate", 136, 580, INK, tracking=-0.6)
     parts.append(p)
-    check(body24, "A manifest that reports itself is not evidence.", 800, "work: delivery note")
-    p, _ = text_path(body24, "A manifest that reports itself is not evidence.", 136, 638, MUTED)
+    line = "Checks a data delivery against the order that was paid for."
+    check(body24, line, 1328, "work: delivery note")
+    p, _ = text_path(body24, line, 136, 630, MUTED)
     parts.append(p)
-    p, _ = text_path(tagface, "Python", 136, 674, MUTED)
+    p, _ = text_path(tagface, "Python", 136, 670, MUTED)
     parts.append(p)
-    for line, y in (("Checks a data delivery against", 586), ("the order that was paid for.", 618)):
-        check(body24, line, 500, "work: delivery right")
-        p, _ = text_path(body24, line, 980, y, MUTED)
-        parts.append(p)
 
     parts.append("</svg>")
     return "\n".join(parts)

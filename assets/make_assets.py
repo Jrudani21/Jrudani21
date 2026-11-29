@@ -66,10 +66,10 @@ def banner():
         rect(0, 0, w, 6, "url(#fade)", rx=0),
         text(64, 108, "JANAK RUDANI", size=56, weight="bold", spacing=2),
         text(66, 152, "DATA ANALYST  /  AI AGENT TOOLING", size=17, fill=RED, family=MONO, spacing=3),
-        text(66, 196, "I build AI agents that run 24/7, and keep them free.", size=17, fill=MUTED),
+        text(66, 196, "I build AI agents that run 24/7, and log every run they make.", size=17, fill=MUTED),
     ]
 
-    stats = [("34", "scheduled bots"), ("17", "on-demand agents"), ("8", "model tiers"), ("$14.56", "in 6 weeks")]
+    stats = [("34", "scheduled bots"), ("17", "on-demand agents"), ("8", "model tiers"), ("13", "public repos")]
     x = 66
     for i, (big, small) in enumerate(stats):
         parts.append(rect(x, 226, 158, 64, PANEL, BORDER, rx=8))
@@ -97,7 +97,7 @@ def fleet():
         ("01  TRIGGERS", RED, ["34 cron bots", "17 on-demand agents", "CLI + watchdogs", "nightly jobs"]),
         ("02  GATEWAY", CYAN, ["one zero-token client", "8 model tiers", "semantic cache L1-L3", "supervisor, breakers"]),
         ("03  WORKERS", VIOLET, ["Docker-sandboxed tools", "scoped allowlists", "human gate on exploit", "results persisted"]),
-        ("04  EVIDENCE", "#34D399", ["cost ledger", "usage table (source)", "dashboard nightly", "report per run"]),
+        ("04  EVIDENCE", "#34D399", ["run ledger", "usage table (source)", "dashboard nightly", "report per run"]),
     ]
 
     box_w, box_h, top = 250, 210, 130
@@ -124,12 +124,12 @@ def fleet():
 
     rail_y = 378
     parts.append(rect(56, rail_y, w - 112, 118, "#101018", BORDER, rx=12))
-    parts.append(text(80, rail_y + 36, "COST LAW", size=13, weight="bold", fill=RED, family=MONO, spacing=2))
+    parts.append(text(80, rail_y + 36, "EVIDENCE", size=13, weight="bold", fill=RED, family=MONO, spacing=2))
     parts.append(
-        text(80, rail_y + 66, "Free tiers first. Local GPU only when the owner says so. Every call is priced, cached or refused.", size=14)
+        text(80, rail_y + 66, "Every run records its model, tokens, latency and verdict. Nothing is estimated after the fact.", size=14)
     )
     parts.append(
-        text(80, rail_y + 92, "$14.56 across six weeks, rebuildable from the usage table, not from a spreadsheet someone typed.", size=13, fill=MUTED)
+        text(80, rail_y + 92, "34 cron jobs, 17 on-demand agents, 8 model tiers, 13 public repos, one ledger rebuilt nightly.", size=13, fill=MUTED)
     )
     parts.append("</svg>")
     return "\n".join(parts)

@@ -42,7 +42,7 @@
 <rect x="0" y="0" width="1200" height="6" rx="0" fill="url(#fade)"/>
 <text x="64" y="108" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="bold" fill="#E9E9F2" letter-spacing="2">JANAK RUDANI</text>
 <text x="66" y="152" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="normal" fill="#FF3131" letter-spacing="3">DATA ANALYST  /  AI AGENT TOOLING</text>
-<text x="66" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" fill="#8B8B9E">I build AI agents that run 24/7, and keep them free.</text>
+<text x="66" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" fill="#8B8B9E">I build AI agents that run 24/7, and log every run they make.</text>
 <rect x="66" y="226" width="158" height="64" rx="8" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
 <text x="80" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#22D3EE">34</text>
 <text x="80" y="278" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="normal" fill="#8B8B9E">scheduled bots</text>
@@ -53,8 +53,8 @@
 <text x="424" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#22D3EE">8</text>
 <text x="424" y="278" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="normal" fill="#8B8B9E">model tiers</text>
 <rect x="582" y="226" width="158" height="64" rx="8" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
-<text x="596" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#E9E9F2">$14.56</text>
-<text x="596" y="278" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="normal" fill="#8B8B9E">in 6 weeks</text>
+<text x="596" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#E9E9F2">13</text>
+<text x="596" y="278" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="normal" fill="#8B8B9E">public repos</text>
 <text x="920" y="250" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#8B8B9E">Winnipeg</text>
 <text x="920" y="270" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#8B8B9E">B.Sc. Statistics</text>
 </svg>

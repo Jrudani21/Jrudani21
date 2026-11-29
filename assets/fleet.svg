@@ -39,7 +39,7 @@
 <rect x="926" y="130" width="250" height="4" rx="0" fill="#34D399"/>
 <text x="946" y="170" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#34D399" letter-spacing="1">04  EVIDENCE</text>
 <circle cx="950" cy="203" r="2.5" fill="#34D399"/>
-<text x="962" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">cost ledger</text>
+<text x="962" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">run ledger</text>
 <circle cx="950" cy="237" r="2.5" fill="#34D399"/>
 <text x="962" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">usage table (source)</text>
 <circle cx="950" cy="271" r="2.5" fill="#34D399"/>
@@ -53,7 +53,7 @@
 <line x1="892" y1="235" x2="920" y2="235" stroke="#3A3A4A" stroke-width="2"/>
 <path d="M 920 230 l 8 5 l -8 5 z" fill="#3A3A4A"/>
 <rect x="56" y="378" width="1088" height="118" rx="12" fill="#101018" stroke="#2A2A38" stroke-width="1"/>
-<text x="80" y="414" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="bold" fill="#FF3131" letter-spacing="2">COST LAW</text>
-<text x="80" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#E9E9F2">Free tiers first. Local GPU only when the owner says so. Every call is priced, cached or refused.</text>
-<text x="80" y="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#8B8B9E">$14.56 across six weeks, rebuildable from the usage table, not from a spreadsheet someone typed.</text>
+<text x="80" y="414" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="bold" fill="#FF3131" letter-spacing="2">EVIDENCE</text>
+<text x="80" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#E9E9F2">Every run records its model, tokens, latency and verdict. Nothing is estimated after the fact.</text>
+<text x="80" y="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#8B8B9E">34 cron jobs, 17 on-demand agents, 8 model tiers, 13 public repos, one ledger rebuilt nightly.</text>
 </svg>

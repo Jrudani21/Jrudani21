@@ -17,7 +17,7 @@
 
 ## What I actually do
 
-I build AI agents that run unattended, then prove what they cost. **34 scheduled bots and 17 on-demand agents** share one zero-token LLM client: 8 model tiers, a semantic cache, a supervisor and circuit breakers. Six weeks of fleet traffic came to **$14.56**, with the free tiers and the local GPU at **$0.00**. Every call lands in a cost ledger that the dashboard rebuilds nightly from the authoritative usage table, not from a number someone typed into a slide.
+I build AI agents that run unattended, then show exactly what they did. **34 scheduled bots and 17 on-demand agents** share one zero-token LLM client: 8 model tiers, a semantic cache, a supervisor and circuit breakers. Every call is logged with its model, token count, latency and verdict, and the dashboard rebuilds those numbers nightly from the authoritative usage table, not from a spreadsheet someone typed.
 
 <img src="assets/fleet.svg" alt="Fleet architecture: triggers, gateway, workers, evidence" />
 
@@ -38,7 +38,7 @@ I build AI agents that run unattended, then prove what they cost. **34 scheduled
 
 🦖 [**jurassic-park**](https://github.com/Jrudani21/jurassic-park) · [live dashboard](https://jrudani21.github.io/jurassic-park/)
 
-The whole thing in one repo: 34 scheduled bots, 17 on-demand agents, a shared zero-token client with 8 model tiers, semantic cache, supervisor and circuit breakers. The dashboard ships with it: species catalog, park console, budget ledger, DNA-bank cache, refreshed nightly.
+The whole thing in one repo: 34 scheduled bots, 17 on-demand agents, a shared zero-token client with 8 model tiers, semantic cache, supervisor and circuit breakers. The dashboard ships with it: species catalog, park console, usage ledger, DNA-bank cache, refreshed nightly.
 
 <br>
 
@@ -77,7 +77,7 @@ The whole thing in one repo: 34 scheduled bots, 17 on-demand agents, a shared ze
 ## Currently working on
 
 - Scaling the fleet: new crews, tighter caching (semantic L2, prefix L3)
-- Keeping the whole thing at **$0** with free tiers, local models and cache-first design
+- Keeping the fleet on free tiers, local models and cache-first design
 - Data work that ends in a dashboard someone actually opens
 
 ---

@@ -14,14 +14,13 @@ When a job fails, I hear about it before it costs me anything. That is the whole
 
 ## Work
 
-- **[Sure?](https://github.com/Jrudani21/sure)** explains a risky command before you approve it. Plain-language safety cards for Claude Code. MIT, 1,300+ tests.
-- **[escalation-bench](https://github.com/Jrudani21/escalation-bench)** asks when a free model needs a critic: five coding tasks, hidden-test scoring, no model judging another. [The case study](https://jrudani21.github.io/case-study-escalation.html) has the numbers.
-- **[nl-playwright-gen](https://github.com/Jrudani21/nl-playwright-gen)** turns a plain-English requirement into a real Playwright test, with a guard against fake passes.
-- **[delivery-gate](https://github.com/Jrudani21/delivery-gate)** checks a data delivery against the order that was paid for. A manifest that reports itself is not evidence.
+<img src="assets/work.svg" alt="Four projects. Sure?: explains a risky command before you approve it, MIT licence, Claude Code. escalation-bench: when a free model needs a critic, five tasks, hidden-test scoring, Python. nl-playwright-gen: a plain-English requirement becomes a real test, with no fake passes, TypeScript. delivery-gate: a manifest that reports itself is not evidence, so it checks the order, Python." />
+
+**[Sure?](https://github.com/Jrudani21/sure)** · **[escalation-bench](https://github.com/Jrudani21/escalation-bench)** ([case study](https://jrudani21.github.io/case-study-escalation.html)) · **[nl-playwright-gen](https://github.com/Jrudani21/nl-playwright-gen)** · **[delivery-gate](https://github.com/Jrudani21/delivery-gate)**
 
 ## The fleet
 
-<img src="assets/ledger.svg" alt="The fleet ledger: 34 scheduled bots, 17 on-demand agents, 8 model tiers, 13 public repositories" />
+<img src="assets/ledger.svg" alt="The fleet ledger: 34 scheduled bots, 17 on-demand agents, 8 model tiers, 13 other public repositories" />
 
 [**jurassic-park**](https://github.com/Jrudani21/jurassic-park) is the whole thing in one repo: scheduled bots and on-demand agents behind a shared zero-token client, a cache in three layers, a supervisor, and circuit breakers that fail one job instead of the run. It ships with [the dashboard](https://jrudani21.github.io/jurassic-park/): species catalog, park console, run ledger.
 

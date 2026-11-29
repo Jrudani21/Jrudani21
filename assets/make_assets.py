@@ -103,6 +103,7 @@ def hero(head, body):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Janak Rudani, data analyst">',
         f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
+        f'<rect x="0" y="0" width="{w}" height="4" fill="{BRASS}"/>',
     ]
 
     name = Face(head, 84)
@@ -147,7 +148,7 @@ def ledger(head, body):
         "Every run records its model, tokens, latency and verdict.",
         "A dashboard rebuilds those numbers nightly from the usage table.",
     ]
-    y = 190
+    y = 200
     for line in paragraph:
         p, _ = text_path(lead, line, 352, y, "#C9C8C1")
         parts.append(p)
@@ -157,18 +158,76 @@ def ledger(head, body):
         ("Scheduled bots", "34"),
         ("On-demand agents", "17"),
         ("Model tiers", "8"),
-        ("Public repositories", "13"),
+        ("Other public repos", "13"),
     ]
     label = Face(body, 24)
     figure = Face(head, 56)
+    rule = "#2E2C28"
+    parts.append(f'<rect x="352" y="152" width="896" height="2" fill="{BRASS}"/>')
+    parts.append(f'<rect x="352" y="286" width="896" height="1" fill="{rule}"/>')
     y = 330
-    for name_text, value in rows:
+    for index, (name_text, value) in enumerate(rows):
         p, _ = text_path(label, name_text, 352, y, "#C9C8C1")
         parts.append(p)
         width = figure.measure(value)
         p, _ = text_path(figure, value, 1248 - width, y, PAPER_INK)
         parts.append(p)
         y += 74
+        if index < len(rows) - 1:
+            parts.append(f'<rect x="352" y="{y - 44}" width="896" height="1" fill="{rule}"/>')
+
+    parts.append(f'<rect x="352" y="{y - 74 + 36}" width="896" height="1" fill="{rule}"/>')
+
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def work(head, body):
+    """Four selected repos as a 2x2 card grid, sized for a ~880px render width."""
+    w, h = 1200, 700
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Selected work: Sure?, escalation-bench, nl-playwright-gen, delivery-gate">',
+        f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
+    ]
+
+    cards = [
+        ("01", "Sure?", ["Explains a risky command before", "you approve it. MIT licence."], "Claude Code"),
+        ("02", "escalation-bench", ["When a free model needs a critic:", "five tasks, hidden-test scoring."], "Python"),
+        ("03", "nl-playwright-gen", ["A plain-English requirement becomes", "a real test, with no fake passes."], "TypeScript"),
+        ("04", "delivery-gate", ["A manifest that reports itself is", "not evidence. Checks the order."], "Python"),
+    ]
+
+    card_w, card_h = 552, 286
+    margin_x, margin_y, gap = 48, 40, 48
+    number = Face(body, 18)
+    name = Face(head, 34)
+    line = Face(body, 21)
+    tag = Face(body, 16)
+
+    for index, (num, title_text, lines, stack) in enumerate(cards):
+        col = index % 2
+        row = index // 2
+        x = margin_x + col * (card_w + gap)
+        y = margin_y + row * (card_h + gap)
+
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" fill="#FBFBF8" '
+            f'stroke="#DCDAD2" stroke-width="1"/>'
+        )
+        p, _ = text_path(number, num, x + 32, y + 52, BRASS, tracking=1.2)
+        parts.append(p)
+        p, _ = text_path(name, title_text, x + 32, y + 108, INK, tracking=-0.6)
+        parts.append(p)
+        ty = y + 152
+        for text_line in lines:
+            p, _ = text_path(line, text_line, x + 32, ty, MUTED)
+            parts.append(p)
+            ty += 30
+        p, _ = text_path(tag, stack, x + 32, y + card_h - 34, INK)
+        parts.append(p)
+        parts.append(
+            f'<rect x="{x + 32}" y="{y + card_h - 78}" width="{card_w - 64}" height="1" fill="{BRASS}" opacity="0.55"/>'
+        )
 
     parts.append("</svg>")
     return "\n".join(parts)
@@ -182,6 +241,7 @@ def main():
     files = {
         "hero.svg": hero(head_path, body_path),
         "ledger.svg": ledger(head_path, body_path),
+        "work.svg": work(head_path, body_path),
     }
     for name, content in files.items():
         path = os.path.join(OUT, name)

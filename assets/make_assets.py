@@ -105,14 +105,14 @@ def hero(head, body):
         f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
     ]
 
-    name = Face(head, 108)
-    p, _ = text_path(name, "Janak Rudani", 352, 236, INK, tracking=-2.4)
+    name = Face(head, 84)
+    p, _ = text_path(name, "Data analyst in Winnipeg.", 352, 232, INK, tracking=-1.8)
     parts.append(p)
 
     lead = Face(body, 27)
     lines = [
-        "Data analyst in Winnipeg.",
-        "I run a fleet of AI agents, and I keep the books on it.",
+        "I build AI agents that run unattended,",
+        "then keep the books on them.",
     ]
     y = 300
     for line in lines:
@@ -121,7 +121,7 @@ def hero(head, body):
         y += 42
 
     small = Face(body, 19)
-    label = "jrudani21.github.io"
+    label = "Available for data work"
     label_x = 1248 - small.measure(label)
     parts.append(f'<rect x="{label_x - 26:.1f}" y="416" width="10" height="10" fill="{BRASS}"/>')
     p, _ = text_path(small, label, label_x, 426, MUTED)

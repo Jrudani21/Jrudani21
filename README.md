@@ -1,87 +1,35 @@
-<!--
-  Design DNA: void canvas, red accent, cyan/violet, monospace labels.
-  All graphics are generated, not hand-drawn: python assets/make_assets.py
-  If a number changes, change it there and re-run, then commit the SVGs.
--->
-<div align="center">
+<img src="assets/hero.svg" alt="Janak Rudani, data analyst in Winnipeg" />
 
-<img src="assets/banner.svg" alt="Janak Rudani, data analyst and AI agent tooling" />
+I'm a data analyst in Winnipeg. I build AI agents that run unattended, then keep the books on them.
 
-<br>
+Every run records its model, tokens, latency and verdict, and a dashboard rebuilds those numbers nightly from the usage table. The fleet is measured rather than described. When a lane dies it fails loudly instead of quietly billing me.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/janakrudani21)
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF3131?logo=github&logoColor=white)](https://jrudani21.github.io)
-[![Park site](https://img.shields.io/badge/Jurassic%20Park-0F5132?logo=github&logoColor=white)](https://jrudani21.github.io/jurassic-park/)
+## Work
 
-</div>
-
-## What I actually do
-
-I build AI agents that run unattended, then show exactly what they did. **34 scheduled bots and 17 on-demand agents** share one zero-token LLM client: 8 model tiers, a semantic cache, a supervisor and circuit breakers. Every call is logged with its model, token count, latency and verdict, and the dashboard rebuilds those numbers nightly from the authoritative usage table, not from a spreadsheet someone typed.
-
-<img src="assets/fleet.svg" alt="Fleet architecture: triggers, gateway, workers, evidence" />
-
-<br>
-
-## Start here
-
-| Project | What it is |
-|---|---|
-| 🛡️ [**Sure?**](https://github.com/Jrudani21/sure) | Plain-language safety cards for Claude Code. It explains a risky command before you approve it. MIT, 1300+ tests. |
-| 🧪 [**escalation-bench**](https://github.com/Jrudani21/escalation-bench) | When does a free model need a critic? Five coding tasks, hidden-test scoring, no model judging another. [Case study](https://jrudani21.github.io/case-study-escalation.html). |
-| 🎭 [**nl-playwright-gen**](https://github.com/Jrudani21/nl-playwright-gen) | A plain-English requirement becomes a real Playwright test, with a guard against fake passes. |
-| 📦 [**delivery-gate**](https://github.com/Jrudani21/delivery-gate) | Checks a data delivery against the order that was paid for. A self-reported manifest is not evidence. |
-
-<br>
+- **[Sure?](https://github.com/Jrudani21/sure)** - plain-language safety cards for Claude Code. It explains a risky command before you approve it. MIT, 1,300+ tests.
+- **[escalation-bench](https://github.com/Jrudani21/escalation-bench)** - when a free model needs a critic. Five coding tasks, hidden-test scoring, no model judging another. There is a [case study](https://jrudani21.github.io/case-study-escalation.html).
+- **[nl-playwright-gen](https://github.com/Jrudani21/nl-playwright-gen)** - a plain-English requirement becomes a real Playwright test, with a guard against fake passes.
+- **[delivery-gate](https://github.com/Jrudani21/delivery-gate)** - checks a data delivery against the order that was paid for. A self-reported manifest is not evidence.
 
 ## The fleet
 
-🦖 [**jurassic-park**](https://github.com/Jrudani21/jurassic-park) · [live dashboard](https://jrudani21.github.io/jurassic-park/)
+<img src="assets/ledger.svg" alt="Fleet ledger: 34 scheduled bots, 17 on-demand agents, 8 model tiers, 13 public repositories" />
 
-The whole thing in one repo: 34 scheduled bots, 17 on-demand agents, a shared zero-token client with 8 model tiers, semantic cache, supervisor and circuit breakers. The dashboard ships with it: species catalog, park console, usage ledger, DNA-bank cache, refreshed nightly.
+[jurassic-park](https://github.com/Jrudani21/jurassic-park) runs the whole thing: scheduled bots and on-demand agents behind one zero-token client, a semantic cache in three layers, a supervisor, and circuit breakers that fail a lane instead of the run. The dashboard ships with it and is [live here](https://jrudani21.github.io/jurassic-park/).
 
-<br>
+## Data work
 
-## Public work
+- **[Medicare fraud detector](https://github.com/Jrudani21/medicare-fraud-detector)** - cross-country phantom billing detection in SQL, with a Streamlit front end. [Live app](https://medicare-fraud-detector.streamlit.app/).
+- **[COVID-19 dashboard](https://github.com/Jrudani21/covid-dashboard)** - cases, deaths, choropleth maps and time series, in Streamlit and Plotly.
+- **[QLoRA fine-tuning](https://github.com/Jrudani21/llm-finetune)** - instruction tuning of Qwen2.5 on 8 GB of VRAM, with a dataset review gate and an Ollama export.
+- **Statistics, kept current** - [linear models and ANOVA](https://github.com/Jrudani21/palmer-penguins-linear-models), [logistic regression with ROC/AUC](https://github.com/Jrudani21/telco-churn-logistic-regression), [Poisson and negative binomial regression](https://github.com/Jrudani21/bike-share-demand-count-regression), [ARIMA and SARIMA](https://github.com/Jrudani21/air-passengers-timeseries).
 
-<img src="assets/stack.svg" alt="13 public repositories counted by primary language" />
+## Tools
 
-| Project | Stack | What it shows |
-|---|---|---|
-| 🦠 [COVID-19 Global Dashboard](https://github.com/Jrudani21/covid-dashboard) | Python · Streamlit · Plotly | Global tracker: cases, deaths, choropleth maps, time series |
-| 🏥 [Medicare Fraud Detector](https://github.com/Jrudani21/medicare-fraud-detector) | SQL · Streamlit | Cross-country phantom billing detection and risk scoring, [live app](https://medicare-fraud-detector.streamlit.app/) |
-| 🧠 [QLoRA Fine-Tuning](https://github.com/Jrudani21/llm-finetune) | Unsloth · QLoRA | 8 GB VRAM instruction tuning with a dataset review gate and Ollama export |
-| 🐧 [Palmer Penguins](https://github.com/Jrudani21/palmer-penguins-linear-models) | R · Python | Linear models, ANOVA, ANCOVA |
-| 📞 [Telco Churn](https://github.com/Jrudani21/telco-churn-logistic-regression) | R · Python | Logistic regression on 7,043 customers, odds ratios, ROC/AUC |
-| 🚲 [Bike-Share Demand](https://github.com/Jrudani21/bike-share-demand-count-regression) | R · Python | Poisson and negative binomial count regression |
-| ✈️ [Air Passengers](https://github.com/Jrudani21/air-passengers-timeseries) | R · Python | ARIMA and SARIMA forecasting |
-| 🌐 [jrudani21.github.io](https://github.com/Jrudani21/Jrudani21.github.io) | HTML · JS | The portfolio site, built by hand |
+<img src="https://skillicons.dev/icons?i=py,r,ts,docker,postgres,git,linux&theme=light" alt="Python, R, TypeScript, Docker, PostgreSQL, Git, Linux" height="40" />
 
-<br>
+## Elsewhere
 
-## Toolbelt
+[LinkedIn](https://www.linkedin.com/in/janakrudani21) · [Portfolio](https://jrudani21.github.io) · [Jurassic Park dashboard](https://jrudani21.github.io/jurassic-park/)
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?logo=ollama&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
-
-<br>
-
-## Currently working on
-
-- Scaling the fleet: new crews, tighter caching (semantic L2, prefix L3)
-- Keeping the fleet on free tiers, local models and cache-first design
-- Data work that ends in a dashboard someone actually opens
-
----
-
-<div align="center">
-  <sub>34 bots · 4 crews · 8 species · one very tired GPU</sub>
-</div>
+Winnipeg, Manitoba.

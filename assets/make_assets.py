@@ -1,169 +1,189 @@
-"""Generate the profile README graphics as plain SVG (GitHub-safe: shapes + text).
+"""Build the two README plates as SVG with real type outlines.
+
+Direction: quiet instrument (newsprint and brass). Text is converted to path
+outlines with fontTools, so the dealt typeface renders identically inside
+GitHub's <img> context, where web fonts never load and every system font is a
+compromise.
 
 Usage: python assets/make_assets.py [output-dir]
-Every number written here is either measured (language counts, from the GitHub
-languages API) or the owner's own published fleet figures; nothing is invented.
+Fonts are fetched from Google Fonts at build time into a local cache and are
+not committed (OFL, but binaries do not belong in a profile repo).
 """
 
 import os
 import sys
+import urllib.request
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.misc.transform import Transform
+from fontTools.ttLib import TTFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+CACHE = os.path.join(os.environ.get("LOCALAPPDATA", OUT), "Temp", "janak-fonts")
 
-BG = "#0B0B10"
-PANEL = "#14141C"
-BORDER = "#2A2A38"
-RED = "#FF3131"
-CYAN = "#22D3EE"
-VIOLET = "#A78BFA"
-TEXT = "#E9E9F2"
-MUTED = "#8B8B9E"
+# Newsprint and brass, from the dealt palette.
+PAPER = "#E8E8E3"
+INK = "#181715"
+MUTED = "#63625C"
+BRASS = "#BFB21A"
+DARK = "#181715"
+PAPER_INK = "#E8E8E3"
 
-SANS = "Segoe UI, Helvetica, Arial, sans-serif"
-MONO = "Consolas, 'Courier New', monospace"
-
-
-def esc(text):
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+FACES = {
+    "headline": "https://fonts.gstatic.com/s/stacksansheadline/v1/1PtFg9jZXvmMnkLnuURbaukKZJTyrDV326uH6mSinjBIwc4zIgFH.ttf",
+    "text": "https://fonts.gstatic.com/s/stacksanstext/v1/kJEkBuAJ-Q0hiGPmzHEu345X1JJNBpRJ3RPan47MNg-KJO0.ttf",
+}
 
 
-def text(x, y, s, size=16, fill=TEXT, weight="normal", family=SANS, spacing=None, anchor=None):
-    extra = f' letter-spacing="{spacing}"' if spacing is not None else ""
-    anchor_attr = f' text-anchor="{anchor}"' if anchor else ""
-    return (
-        f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}"'
-        f' font-weight="{weight}" fill="{fill}"{extra}{anchor_attr}>{esc(s)}</text>'
-    )
+def fetch(name, url):
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f"{name}.ttf")
+    if not os.path.exists(path) or os.path.getsize(path) < 1000:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = resp.read()
+        with open(path, "wb") as fh:
+            fh.write(data)
+    return path
 
 
-def rect(x, y, w, h, fill, stroke=None, rx=10, sw=1, opacity=None):
-    stroke_attr = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
-    op = f' opacity="{opacity}"' if opacity is not None else ""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{stroke_attr}{op}/>'
+class Face:
+    """A typeface that emits its own outline paths."""
+
+    def __init__(self, path, size):
+        self.font = TTFont(path)
+        self.upm = self.font["head"].unitsPerEm
+        self.cmap = self.font.getBestCmap()
+        self.glyphs = self.font.getGlyphSet()
+        self.metrics = self.font["hmtx"]
+        self.size = size
+        self.scale = size / self.upm
+
+    def measure(self, text, tracking=0.0):
+        total = 0.0
+        for ch in text:
+            gname = self.cmap.get(ord(ch))
+            if gname is None:
+                total += self.size * 0.28
+            else:
+                total += self.metrics[gname][0] * self.scale
+            total += tracking
+        return total
+
+    def draw(self, text, x, baseline, fill=INK, tracking=0.0):
+        chunks = []
+        cursor = float(x)
+        for ch in text:
+            gname = self.cmap.get(ord(ch))
+            if gname is None:
+                cursor += self.size * 0.28 + tracking
+                continue
+            svg_pen = SVGPathPen(self.glyphs)
+            tpen = TransformPen(
+                svg_pen, Transform(self.scale, 0, 0, -self.scale, cursor, baseline)
+            )
+            self.glyphs[gname].draw(tpen)
+            commands = svg_pen.getCommands()
+            if commands:
+                chunks.append(commands)
+            cursor += self.metrics[gname][0] * self.scale + tracking
+        if not chunks:
+            return "", cursor
+        return f'<path d="{" ".join(chunks)}" fill="{fill}"/>', cursor
 
 
-def line(x1, y1, x2, y2, stroke=BORDER, sw=1):
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{stroke}" stroke-width="{sw}"/>'
+def text_path(face, text, x, baseline, fill, tracking=0.0):
+    """Draw a string in a given colour."""
+    return face.draw(text, x, baseline, fill=fill, tracking=tracking)
 
 
-# ---------------------------------------------------------------- banner
-def banner():
-    w, h = 1200, 320
+def hero(head, body):
+    w, h = 1600, 520
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Janak Rudani, data analyst and AI agent tooling">',
-        f'<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{RED}" stop-opacity="0.85"/>'
-        f'<stop offset="1" stop-color="{VIOLET}" stop-opacity="0.55"/></linearGradient></defs>',
-        rect(0, 0, w, h, BG, rx=0),
-    ]
-    # hairline grid, low contrast
-    for gx in range(0, w, 40):
-        parts.append(line(gx, 0, gx, h, "#15151E", 1))
-    for gy in range(0, h, 40):
-        parts.append(line(0, gy, w, gy, "#15151E", 1))
-
-    parts += [
-        rect(0, 0, w, 6, "url(#fade)", rx=0),
-        text(64, 108, "JANAK RUDANI", size=56, weight="bold", spacing=2),
-        text(66, 152, "DATA ANALYST  /  AI AGENT TOOLING", size=17, fill=RED, family=MONO, spacing=3),
-        text(66, 196, "I build AI agents that run 24/7, and log every run they make.", size=17, fill=MUTED),
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Janak Rudani, data analyst">',
+        f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
     ]
 
-    stats = [("34", "scheduled bots"), ("17", "on-demand agents"), ("8", "model tiers"), ("13", "public repos")]
-    x = 66
-    for i, (big, small) in enumerate(stats):
-        parts.append(rect(x, 226, 158, 64, PANEL, BORDER, rx=8))
-        parts.append(text(x + 14, 258, big, size=22, weight="bold", fill=CYAN if i % 2 == 0 else TEXT))
-        parts.append(text(x + 14, 278, small, size=11, fill=MUTED, family=MONO))
-        x += 172
+    name = Face(head, 108)
+    p, _ = text_path(name, "Janak Rudani", 352, 236, INK, tracking=-2.4)
+    parts.append(p)
 
-    parts.append(text(920, 250, "Winnipeg", size=13, fill=MUTED, family=MONO))
-    parts.append(text(920, 270, "B.Sc. Statistics", size=13, fill=MUTED, family=MONO))
-    parts.append("</svg>")
-    return "\n".join(parts)
-
-
-# ---------------------------------------------------------------- fleet
-def fleet():
-    w, h = 1200, 520
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Fleet architecture: triggers to gateway to model tiers to evidence">',
-        rect(0, 0, w, h, BG, rx=0),
-        text(56, 62, "THE FLEET", size=26, weight="bold", spacing=2),
-        text(56, 88, "one request path, four stages, and a ledger nobody can edit by hand", size=14, fill=MUTED),
+    lead = Face(body, 27)
+    lines = [
+        "Data analyst in Winnipeg.",
+        "I run a fleet of AI agents, and I keep the books on it.",
     ]
-
-    cols = [
-        ("01  TRIGGERS", RED, ["34 cron bots", "17 on-demand agents", "CLI + watchdogs", "nightly jobs"]),
-        ("02  GATEWAY", CYAN, ["one zero-token client", "8 model tiers", "semantic cache L1-L3", "supervisor, breakers"]),
-        ("03  WORKERS", VIOLET, ["Docker-sandboxed tools", "scoped allowlists", "human gate on exploit", "results persisted"]),
-        ("04  EVIDENCE", "#34D399", ["run ledger", "usage table (source)", "dashboard nightly", "report per run"]),
-    ]
-
-    box_w, box_h, top = 250, 210, 130
-    gap = 40
-    xs = [56 + i * (box_w + gap) for i in range(4)]
-
-    for (title, colour, bullets), x in zip(cols, xs):
-        parts.append(rect(x, top, box_w, box_h, PANEL, BORDER, rx=12))
-        parts.append(rect(x, top, box_w, 4, colour, rx=0))
-        parts.append(text(x + 20, top + 40, title, size=14, weight="bold", fill=colour, family=MONO, spacing=1))
-        y = top + 78
-        for b in bullets:
-            parts.append(f'<circle cx="{x + 24}" cy="{y - 5}" r="2.5" fill="{colour}"/>')
-            parts.append(text(x + 36, y, b, size=13, fill=TEXT))
-            y += 34
-
-    for i in range(3):
-        ax = xs[i] + box_w + 6
-        ay = top + box_h // 2
-        parts.append(line(ax, ay, ax + gap - 12, ay, "#3A3A4A", 2))
-        parts.append(
-            f'<path d="M {ax + gap - 12} {ay - 5} l 8 5 l -8 5 z" fill="#3A3A4A"/>'
-        )
-
-    rail_y = 378
-    parts.append(rect(56, rail_y, w - 112, 118, "#101018", BORDER, rx=12))
-    parts.append(text(80, rail_y + 36, "EVIDENCE", size=13, weight="bold", fill=RED, family=MONO, spacing=2))
-    parts.append(
-        text(80, rail_y + 66, "Every run records its model, tokens, latency and verdict. Nothing is estimated after the fact.", size=14)
-    )
-    parts.append(
-        text(80, rail_y + 92, "34 cron jobs, 17 on-demand agents, 8 model tiers, 13 public repos, one ledger rebuilt nightly.", size=13, fill=MUTED)
-    )
-    parts.append("</svg>")
-    return "\n".join(parts)
-
-
-# ---------------------------------------------------------------- stack
-def stack():
-    counts = [("Python", 9, CYAN), ("HTML", 2, VIOLET), ("TypeScript", 1, RED), ("R", 1, "#34D399")]
-    total = sum(c for _, c, _ in counts)
-    w, h = 1200, 340
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Public projects by primary language">',
-        rect(0, 0, w, h, BG, rx=0),
-        text(56, 58, "PUBLIC WORK", size=24, weight="bold", spacing=2),
-        text(56, 84, f"{total} public repositories, counted by primary language", size=13, fill=MUTED, family=MONO),
-    ]
-
-    max_w = 720
-    y = 130
-    for name, count, colour in counts:
-        bar_w = max(6, int(max_w * count / total))
-        parts.append(text(56, y + 16, name, size=14, fill=TEXT, family=MONO))
-        parts.append(rect(210, y, bar_w, 22, colour, rx=4, opacity="0.85"))
-        parts.append(text(210 + bar_w + 12, y + 17, str(count), size=14, fill=MUTED, family=MONO))
+    y = 300
+    for line in lines:
+        p, _ = text_path(lead, line, 352, y, INK)
+        parts.append(p)
         y += 42
 
-    parts.append(text(56, y + 24, "Python carries the fleet, the tools and the stats work. R shows up where the stats course did.", size=12, fill=MUTED))
+    small = Face(body, 19)
+    label = "jrudani21.github.io"
+    label_x = 1248 - small.measure(label)
+    parts.append(f'<rect x="{label_x - 26:.1f}" y="416" width="10" height="10" fill="{BRASS}"/>')
+    p, _ = text_path(small, label, label_x, 426, MUTED)
+    parts.append(p)
+
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def ledger(head, body):
+    w, h = 1600, 640
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="The fleet ledger: bots, agents, tiers, repositories">',
+        f'<rect width="{w}" height="{h}" fill="{DARK}"/>',
+    ]
+
+    title = Face(head, 44)
+    p, _ = text_path(title, "The ledger", 352, 132, PAPER_INK, tracking=-0.9)
+    parts.append(p)
+
+    lead = Face(body, 22)
+    paragraph = [
+        "Every run records its model, tokens, latency and verdict.",
+        "A dashboard rebuilds those numbers nightly from the usage table.",
+    ]
+    y = 190
+    for line in paragraph:
+        p, _ = text_path(lead, line, 352, y, "#C9C8C1")
+        parts.append(p)
+        y += 34
+
+    rows = [
+        ("Scheduled bots", "34"),
+        ("On-demand agents", "17"),
+        ("Model tiers", "8"),
+        ("Public repositories", "13"),
+    ]
+    label = Face(body, 24)
+    figure = Face(head, 56)
+    y = 330
+    for name_text, value in rows:
+        p, _ = text_path(label, name_text, 352, y, "#C9C8C1")
+        parts.append(p)
+        width = figure.measure(value)
+        p, _ = text_path(figure, value, 1248 - width, y, PAPER_INK)
+        parts.append(p)
+        y += 74
+
     parts.append("</svg>")
     return "\n".join(parts)
 
 
 def main():
+    head_path = fetch("headline", FACES["headline"])
+    body_path = fetch("text", FACES["text"])
     os.makedirs(OUT, exist_ok=True)
-    for name, content in (("banner.svg", banner()), ("fleet.svg", fleet()), ("stack.svg", stack())):
+
+    files = {
+        "hero.svg": hero(head_path, body_path),
+        "ledger.svg": ledger(head_path, body_path),
+    }
+    for name, content in files.items():
         path = os.path.join(OUT, name)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(content + "\n")

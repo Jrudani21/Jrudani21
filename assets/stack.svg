@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Public projects by primary language">
+<rect x="0" y="0" width="1200" height="340" rx="0" fill="#0B0B10"/>
+<text x="56" y="58" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#E9E9F2" letter-spacing="2">PUBLIC WORK</text>
+<text x="56" y="84" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#8B8B9E">13 public repositories, counted by primary language</text>
+<text x="56" y="146" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#E9E9F2">Python</text>
+<rect x="210" y="130" width="498" height="22" rx="4" fill="#22D3EE" opacity="0.85"/>
+<text x="720" y="147" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#8B8B9E">9</text>
+<text x="56" y="188" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#E9E9F2">HTML</text>
+<rect x="210" y="172" width="110" height="22" rx="4" fill="#A78BFA" opacity="0.85"/>
+<text x="332" y="189" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#8B8B9E">2</text>
+<text x="56" y="230" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#E9E9F2">TypeScript</text>
+<rect x="210" y="214" width="55" height="22" rx="4" fill="#FF3131" opacity="0.85"/>
+<text x="277" y="231" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#8B8B9E">1</text>
+<text x="56" y="272" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#E9E9F2">R</text>
+<rect x="210" y="256" width="55" height="22" rx="4" fill="#34D399" opacity="0.85"/>
+<text x="277" y="273" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="normal" fill="#8B8B9E">1</text>
+<text x="56" y="322" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8B8B9E">Python carries the fleet, the tools and the stats work. R shows up where the stats course did.</text>
+</svg>

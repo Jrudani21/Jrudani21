@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Fleet architecture: triggers to gateway to model tiers to evidence">
+<rect x="0" y="0" width="1200" height="520" rx="0" fill="#0B0B10"/>
+<text x="56" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#E9E9F2" letter-spacing="2">THE FLEET</text>
+<text x="56" y="88" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#8B8B9E">one request path, four stages, and a ledger nobody can edit by hand</text>
+<rect x="56" y="130" width="250" height="210" rx="12" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
+<rect x="56" y="130" width="250" height="4" rx="0" fill="#FF3131"/>
+<text x="76" y="170" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#FF3131" letter-spacing="1">01  TRIGGERS</text>
+<circle cx="80" cy="203" r="2.5" fill="#FF3131"/>
+<text x="92" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">34 cron bots</text>
+<circle cx="80" cy="237" r="2.5" fill="#FF3131"/>
+<text x="92" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">17 on-demand agents</text>
+<circle cx="80" cy="271" r="2.5" fill="#FF3131"/>
+<text x="92" y="276" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">CLI + watchdogs</text>
+<circle cx="80" cy="305" r="2.5" fill="#FF3131"/>
+<text x="92" y="310" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">nightly jobs</text>
+<rect x="346" y="130" width="250" height="210" rx="12" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
+<rect x="346" y="130" width="250" height="4" rx="0" fill="#22D3EE"/>
+<text x="366" y="170" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#22D3EE" letter-spacing="1">02  GATEWAY</text>
+<circle cx="370" cy="203" r="2.5" fill="#22D3EE"/>
+<text x="382" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">one zero-token client</text>
+<circle cx="370" cy="237" r="2.5" fill="#22D3EE"/>
+<text x="382" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">8 model tiers</text>
+<circle cx="370" cy="271" r="2.5" fill="#22D3EE"/>
+<text x="382" y="276" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">semantic cache L1-L3</text>
+<circle cx="370" cy="305" r="2.5" fill="#22D3EE"/>
+<text x="382" y="310" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">supervisor, breakers</text>
+<rect x="636" y="130" width="250" height="210" rx="12" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
+<rect x="636" y="130" width="250" height="4" rx="0" fill="#A78BFA"/>
+<text x="656" y="170" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#A78BFA" letter-spacing="1">03  WORKERS</text>
+<circle cx="660" cy="203" r="2.5" fill="#A78BFA"/>
+<text x="672" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">Docker-sandboxed tools</text>
+<circle cx="660" cy="237" r="2.5" fill="#A78BFA"/>
+<text x="672" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">scoped allowlists</text>
+<circle cx="660" cy="271" r="2.5" fill="#A78BFA"/>
+<text x="672" y="276" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">human gate on exploit</text>
+<circle cx="660" cy="305" r="2.5" fill="#A78BFA"/>
+<text x="672" y="310" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">results persisted</text>
+<rect x="926" y="130" width="250" height="210" rx="12" fill="#14141C" stroke="#2A2A38" stroke-width="1"/>
+<rect x="926" y="130" width="250" height="4" rx="0" fill="#34D399"/>
+<text x="946" y="170" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#34D399" letter-spacing="1">04  EVIDENCE</text>
+<circle cx="950" cy="203" r="2.5" fill="#34D399"/>
+<text x="962" y="208" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">cost ledger</text>
+<circle cx="950" cy="237" r="2.5" fill="#34D399"/>
+<text x="962" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">usage table (source)</text>
+<circle cx="950" cy="271" r="2.5" fill="#34D399"/>
+<text x="962" y="276" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">dashboard nightly</text>
+<circle cx="950" cy="305" r="2.5" fill="#34D399"/>
+<text x="962" y="310" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E9E9F2">report per run</text>
+<line x1="312" y1="235" x2="340" y2="235" stroke="#3A3A4A" stroke-width="2"/>
+<path d="M 340 230 l 8 5 l -8 5 z" fill="#3A3A4A"/>
+<line x1="602" y1="235" x2="630" y2="235" stroke="#3A3A4A" stroke-width="2"/>
+<path d="M 630 230 l 8 5 l -8 5 z" fill="#3A3A4A"/>
+<line x1="892" y1="235" x2="920" y2="235" stroke="#3A3A4A" stroke-width="2"/>
+<path d="M 920 230 l 8 5 l -8 5 z" fill="#3A3A4A"/>
+<rect x="56" y="378" width="1088" height="118" rx="12" fill="#101018" stroke="#2A2A38" stroke-width="1"/>
+<text x="80" y="414" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="bold" fill="#FF3131" letter-spacing="2">COST LAW</text>
+<text x="80" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#E9E9F2">Free tiers first. Local GPU only when the owner says so. Every call is priced, cached or refused.</text>
+<text x="80" y="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#8B8B9E">$14.56 across six weeks, rebuildable from the usage table, not from a spreadsheet someone typed.</text>
+</svg>
